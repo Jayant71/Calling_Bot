@@ -1,0 +1,6 @@
+id,name,phone,email,city,language_pref,role_interest,priority,status,created_at,updated_at
+12345877,Sanket,919663192931.0,rahul@test.com,Mumbai,hi,telesales,high,called,2025-10-03T13:34:44.108146,2025-10-13T18:01:50.496335
+1732a9dd-d6eb-4ade-b22e-956614a4e095,Parth,918076981568.0,priya@test.com,Delhi,en,business_development,medium,called,2025-10-03T13:34:44.109146,2025-10-08T08:09:41.221920
+12354,Amit Kumar,919877000000.0,amit@test.com,Bangalore,hi,telesales,high,pending,2025-10-03T13:34:44.110144,2025-10-03T13:34:44.110144
+9b99e754-59f1-4a7d-bfdb-beccb3dff2e9,Kritika,91482375824750,sneha@test.com,Pune,hi,customer_service,medium,called,2025-10-03T13:34:44.110144,2025-10-06T18:33:34.510167
+f47ac10b-58cc-4372-a567-0e02b2c3d479,Jayant,915823657455.0,neha@test.com,Jaipur,en,customer_service,low,pending,2025-10-14T09:15:30.000000,2025-10-14T09:15:30.000000

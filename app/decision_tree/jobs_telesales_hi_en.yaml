@@ -1,0 +1,130 @@
+meta:
+  version: 1.1
+  locale_priority: [hi, en]
+  role_keys: [telesales, bd, accounts, data_entry, back_office, other]
+
+# Role-specific skill flows live here
+skill_flows:
+  telesales:
+    steps:
+      - ask: english_hindi
+        say:
+          hi: "क्या आप अंग्रेज़ी और हिंदी दोनों बोल सकते हैं?"
+          en: "Can you speak both English and Hindi?"
+        expect: yes_no
+      - ask: travel_ok
+        say:
+          hi: "क्या आप मरीन लाइन्स, मुंबई आने-जाने के लिए तैयार हैं?"
+          en: "Are you okay to travel to Marine Lines, Mumbai?"
+        expect: yes_no
+  bd:
+    steps:
+      - ask: english_hindi
+        say:
+          hi: "क्या आप क्लाइंट मीटिंग्स के लिए अंग्रेज़ी और हिंदी में संवाद कर सकते हैं?"
+          en: "Can you handle client meetings in English and Hindi?"
+        expect: yes_no
+      - ask: basic_excel
+        say:
+          hi: "क्या आपको एक्सेल (फिल्टर/पिवट) का बेसिक ज्ञान है?"
+          en: "Do you have basic Excel (filters/pivots) knowledge?"
+        expect: yes_no
+      - ask: travel_ok
+        say:
+          hi: "क्या आप मुंबई में ऑनसाइट मीटिंग्स के लिए यात्रा कर सकते हैं?"
+          en: "Are you able to travel for on-site meetings in Mumbai?"
+        expect: yes_no
+  accounts:
+    steps:
+      - ask: basic_excel
+        say:
+          hi: "क्या आपको एक्सेल (VLOOKUP/पिवट) आता है?"
+          en: "Do you know Excel (VLOOKUP/Pivot)?"
+        expect: yes_no
+      - ask: tally_or_gst
+        say:
+          hi: "क्या आपने Tally या GST फाइलिंग पर काम किया है?"
+          en: "Have you worked with Tally or GST filings?"
+        expect: yes_no
+      - ask: travel_ok
+        say:
+          hi: "क्या आप ऑफिस आने के लिए तैयार हैं?"
+          en: "Are you okay coming to the office?"
+        expect: yes_no
+  data_entry:
+    steps:
+      - ask: typing_speed
+        say:
+          hi: "क्या आपकी टाइपिंग स्पीड 30+ WPM है?"
+          en: "Is your typing speed 30+ WPM?"
+        expect: yes_no
+      - ask: basic_excel
+        say:
+          hi: "क्या आपको बेसिक एक्सेल आता है?"
+          en: "Do you know basic Excel?"
+        expect: yes_no
+      - ask: travel_ok
+        say:
+          hi: "क्या आप ऑफिस आने के लिए तैयार हैं?"
+          en: "Are you okay to work from the office?"
+        expect: yes_no
+  back_office:
+    steps:
+      - ask: basic_excel
+        say:
+          hi: "क्या आपको एक्सेल में बेसिक रिपोर्टिंग आती है?"
+          en: "Can you do basic reporting in Excel?"
+        expect: yes_no
+      - ask: english_basic
+        say:
+          hi: "क्या आप बेसिक इंग्लिश ईमेल लिख सकते हैं?"
+          en: "Can you write basic English emails?"
+        expect: yes_no
+      - ask: travel_ok
+        say:
+          hi: "क्या आप ऑफिस आने के लिए तैयार हैं?"
+          en: "Are you okay to work from the office?"
+        expect: yes_no
+
+states:
+  START:
+    say:
+      hi: "नमस्ते! क्या आप नौकरी की तलाश में हैं?"
+      en: "Hi! Are you looking for a job opportunity?"
+    expect: yes_no
+
+  ASK_ROLE:
+    say:
+      hi: "कौन-सा रोल? टेली सेल्स, बिज़नेस डेवलपमेंट, अकाउंट्स, डेटा एंट्री, बैक ऑफिस, या कुछ और?"
+      en: "Which role are you interested in: Tele Sales, Business Development, Accounts, Data Entry, Back Office, or Other?"
+    expect: role
+
+  DECIDE:
+    say:
+      hi: "आपके जवाब दर्ज कर लिए गए हैं — जाँच रहा हूँ…"
+      en: "Got your answers — checking fit…"
+
+  OFFER_SLOTS:
+    say:
+      hi: "अच्छा! ये इंटरव्यू स्लॉट उपलब्ध हैं। कृपया एक चुनें।"
+      en: "Great! Here are available interview slots. Please choose one."
+
+  CONFIRM_SLOT:
+    say:
+      hi: "बुक हो गया! आपको SMS/Email से विवरण भेज दिए हैं।"
+      en: "Booked! I’ve sent details via SMS/Email."
+
+  SUGGEST_ALTERNATES:
+    say:
+      hi: "यह रोल मैच नहीं हो रहा। विकल्प साझा कर रहा हूँ।"
+      en: "This role isn’t a match right now. Sharing alternatives."
+
+  END_REJECT:
+    say:
+      hi: "धन्यवाद! हम आपका प्रोफाइल भविष्य के लिए सेव कर रहे हैं।"
+      en: "Thanks! We’ll keep your profile for future roles."
+
+  END_POLITE:
+    say:
+      hi: "ठीक है, आपका दिन शुभ हो!"
+      en: "No worries, have a great day!"

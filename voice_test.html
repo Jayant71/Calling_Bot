@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Recruitment Bot - Voice MVP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        #log { background: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+        .bot { color: #0066cc; font-weight: bold; }
+        .user { color: #cc6600; font-weight: bold; }
+        .state { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI Recruitment Bot - Voice MVP</h1>
+    <p>Test the recruitment bot using your browser's speech recognition and synthesis (completely free!)</p>
+    
+    <button id="start">🚀 Start Session</button>
+    <button id="talk">🎤 Speak</button>
+    <button id="clear">🗑️ Clear Log</button>
+    
+    <div id="log"></div>
+    
+    <h3>How to use:</h3>
+    <ol>
+        <li>Click "Start Session" to begin</li>
+        <li>Click "Speak" and say your response in Hindi or English</li>
+        <li>The bot will respond with speech and text</li>
+        <li>Continue the conversation until completion</li>
+    </ol>
+
+    <h3>Sample responses (Hindi):</h3>
+    <ul>
+        <li>Start: "हाँ" (yes) or "नहीं" (no)</li>
+        <li>Role: "टेली सेल्स" (telesales), "बिज़नेस डेवलपमेंट" (business development), etc.</li>
+        <li>Skills: "हाँ" (yes) or "नहीं" (no) for each question</li>
+    </ul>
+
+<script>
+const log = (m, className = '') => {
+    const logEl = document.getElementById('log');
+    const span = document.createElement('span');
+    span.className = className;
+    span.textContent = m + '\n';
+    logEl.appendChild(span);
+    logEl.scrollTop = logEl.scrollHeight;
+};
+
+let sessionId = null;
+
+async function tts(text) {
+    if (!text) return;
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'hi-IN'; // Hindi
+    utterance.rate = 0.8;
+    speechSynthesis.speak(utterance);
+}
+
+document.getElementById('start').onclick = async () => {
+    try {
+        log('🔄 Starting new session...', 'state');
+        const response = await fetch('/v1/voice/session', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                decision_tree_key: 'jobs_telesales_hi_en',
+                locale: 'hi'
+            })
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const data = await response.json();
+        sessionId = data.session_id;
+        log(`BOT: ${data.bot}`, 'bot');
+        log(`[State: ${data.state}]`, 'state');
+        tts(data.bot);
+        
+        document.getElementById('talk').disabled = false;
+    } catch (error) {
+        log(`❌ Error starting session: ${error.message}`, 'error');
+    }
+};
+
+document.getElementById('talk').onclick = () => {
+    if (!sessionId) {
+        log('❌ Please start a session first', 'error');
+        return;
+    }
+    
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = 'hi-IN'; // Hindi
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    
+    recognition.onstart = () => {
+        log('🎤 Listening...', 'state');
+        document.getElementById('talk').disabled = true;
+    };
+    
+    recognition.onresult = async (event) => {
+        const text = event.results[0][0].transcript;
+        log(`YOU: ${text}`, 'user');
+        
+        try {
+            const response = await fetch('/v1/voice/next', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    session_id: sessionId,
+                    user: text
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            const data = await response.json();
+            log(`BOT: ${data.bot}`, 'bot');
+            log(`[State: ${data.state}]`, 'state');
+            
+            if (data.done) {
+                log('✅ Conversation completed!', 'state');
+                document.getElementById('talk').disabled = true;
+            } else {
+                tts(data.bot);
+            }
+        } catch (error) {
+            log(`❌ Error: ${error.message}`, 'error');
+        }
+        
+        document.getElementById('talk').disabled = false;
+    };
+    
+    recognition.onerror = (event) => {
+        log(`❌ Speech recognition error: ${event.error}`, 'error');
+        document.getElementById('talk').disabled = false;
+    };
+    
+    recognition.start();
+};
+
+document.getElementById('clear').onclick = () => {
+    document.getElementById('log').innerHTML = '';
+};
+
+// Initialize
+document.getElementById('talk').disabled = true;
+</script>
+</body>
+</html>
